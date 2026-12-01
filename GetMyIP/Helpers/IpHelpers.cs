@@ -926,6 +926,14 @@ internal static class IpHelpers
                     IPInfo.GeoInfoList.Add(new IPInfo(GetStringResource("External_IsProxy"), ip2Location.Is_Proxy.ToYesNoString()));
                     break;
             }
+            if (UserSettings.Setting.HideEmptyEntries)
+            {
+                foreach (IPInfo entry in (List<IPInfo>)[.. IPInfo.GeoInfoList.Where(entry => string.IsNullOrEmpty(entry.Value))])
+                {
+                    _log.Warn($"Removing entry for \"{entry.Parameter}\" because value is null or empty.");
+                    _ = IPInfo.GeoInfoList.Remove(entry);
+                }
+            }
         }
         catch (Exception ex)
         {
@@ -980,9 +988,10 @@ internal static class IpHelpers
 
     #region Log IP info
     /// <summary>
-    /// Writes the external IP information to the log file.
+    /// Writes the external IP information to a log file (not the application log).
     /// </summary>
     /// <param name="json">JSON string containing public IP info</param>
+    /// <remarks>It is assumed that the user wants to log actual IP information and not obfuscated data.</remarks>
     public static void LogIPInfo(string json)
     {
         Application.Current.Dispatcher.Invoke(() =>

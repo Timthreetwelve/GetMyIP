@@ -21,6 +21,15 @@ internal static class ToastHelpers
             const NotificationIcon icon = NotificationIcon.Info;
             _ = Application.Current.Dispatcher
                 .InvokeAsync(() => _mainWindow!.TbIcon.ShowNotification(title, message, icon));
+            if (!UserSettings.Setting.ObfuscateLog)
+            {
+                _log.Debug($"Toast notification shown: {title} - {message}");
+            }
+            else
+            {
+                string obfuscatedMessage = IpHelpers.ObfuscateString(message);
+                _log.Debug($"Toast notification shown: {title} - {obfuscatedMessage}");
+            }
         }
         catch (Exception ex)
         {

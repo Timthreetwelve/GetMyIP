@@ -291,6 +291,7 @@
     <sys:String x:Key="SettingsItem_EnableRefreshTooltipLine1">Enabling periodic refresh will cause Get My IP to refresh</sys:String>
     <sys:String x:Key="SettingsItem_EnableRefreshTooltipLine2">external IP information at the interval specified below.</sys:String>
     <sys:String x:Key="SettingsItem_EnableTrayIcon">Minimize to tray and enable tray icon</sys:String>
+    <sys:String x:Key="SettingsItem_HideEmptyEntries">Remove external IP entries with empty values</sys:String>
     <sys:String x:Key="SettingsItem_HttpWarning">This provider uses HTTP rather than HTTPS, transmitted data is not encrypted.</sys:String>
     <sys:String x:Key="SettingsItem_IncludeDebug">Include debug level messages in log file</sys:String>
     <sys:String x:Key="SettingsItem_IncludeIPV6">Include internal IPV6 addresses</sys:String>
@@ -794,4 +795,8 @@
     <!-- Begin changes on 2026/10/01 @ 00:00 UTC -->
     <!-- U | Sorted the Adapters sections - Translators, there's no need to do the same until the next update -->
     <!-- End of changes on 2026/10/01 @ 00:00 UTC -->
+    
+    <!-- Begin changes on 2026/12/01 @ 00:00 UTC -->
+    <!-- A | SettingsItem_HideEmptyEntries -->
+    <!-- End of changes on 2026/12/01 @ 00:00 UTC -->
 </ResourceDictionary>
