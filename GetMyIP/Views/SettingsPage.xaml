@@ -263,6 +263,7 @@
                             <RowDefinition Height="31" />
                             <RowDefinition Height="31" />
                             <RowDefinition Height="31" />
+                            <RowDefinition Height="31" />
                             <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
                         <!--#endregion-->
@@ -314,6 +315,11 @@
                                   IsChecked="{Binding ShowLastRefresh,
                                                       Source={x:Static config:UserSettings.Setting}}" />
                         <CheckBox Grid.Row="8"
+                                  Padding="10,0"
+                                  Content="{DynamicResource SettingsItem_HideEmptyEntries}"
+                                  IsChecked="{Binding HideEmptyEntries,
+                                                      Source={x:Static config:UserSettings.Setting}}" />
+                        <CheckBox Grid.Row="9"
                                   Padding="10,0"
                                   Content="{DynamicResource SettingsItem_AutoUpdateCheck}"
                                   IsChecked="{Binding AutoCheckForUpdates,

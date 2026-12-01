@@ -28,6 +28,12 @@ public partial class UserSettings : ConfigManager<UserSettings>
     private int _autoRefreshSeconds = 3600;
 
     /// <summary>
+    /// Hide list entries if value is null or empty.
+    /// </summary>
+    [ObservableProperty]
+    private bool _hideEmptyEntries;
+
+    /// <summary>
     ///  Used to determine if Debug level messages are included in the application log.
     /// </summary>
     [ObservableProperty]
