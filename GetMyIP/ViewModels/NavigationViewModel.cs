@@ -333,18 +333,21 @@ internal sealed partial class NavigationViewModel : ObservableObject
     /// <summary>
     /// For use by the refresh option of the tray icon context menu and the periodic refresh option.
     /// </summary>
-    /// <returns>Task</returns>
-    public static async Task RefreshExternalAsync()
+    /// <param name="cancellationToken">A token that cancels the external request.</param>
+    /// <returns><see langword="true"/> if the provider returned information; otherwise, <see langword="false"/>.</returns>
+    public static async Task<bool> RefreshExternalAsync(CancellationToken cancellationToken = default)
     {
         _log.Debug("Refreshing external IP information");
-        string returnedJson = await IpHelpers.GetExternalAsync();
+        string returnedJson = await IpHelpers.GetExternalAsync(cancellationToken);
         IpHelpers.ProcessProvider(returnedJson, true);
         CustomToolTip.Instance.ToolTipText = ToolTipHelper.BuildToolTip(true);
         TrayIconHelpers.SetTrayIcon();
-        if (_mainWindow!.Visibility == Visibility.Visible)
+        if (!string.IsNullOrEmpty(returnedJson) && _mainWindow!.Visibility == Visibility.Visible)
         {
             SnackBarMsg.QueueMessageNoClear(GetStringResource("MsgText_Refreshed"), 1500);
         }
+
+        return !string.IsNullOrEmpty(returnedJson);
     }
     #endregion Refresh external IP address info
 
