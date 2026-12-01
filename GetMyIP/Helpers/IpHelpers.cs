@@ -176,6 +176,7 @@ internal static class IpHelpers
         (int maxRetries, int delaySeconds) = GetRetrySettings();
         int requestRetryCount = 0;
         int ipv6RetryCount = 0;
+        ConnectionResetRetryState connectionResetRetry = new();
 
         Uri uri = new(url);
         string baseUri = uri.GetLeftPart(UriPartial.Authority);
@@ -188,7 +189,7 @@ internal static class IpHelpers
 
             try
             {
-                using HttpResponseMessage response = await _httpClient.GetAsync(uri, cancellationToken);
+                using HttpResponseMessage response = await GetWithConnectionResetRetryAsync(_httpClient, uri, connectionResetRetry, cancellationToken);
 
                 if (response.StatusCode == HttpStatusCode.OK)
                 {
@@ -227,10 +228,10 @@ internal static class IpHelpers
                 _log.Info("External IP request was canceled.");
                 return string.Empty;
             }
-            catch (HttpRequestException hx)
+            catch (Exception ex) when (ex is HttpRequestException || IsSocketError(ex, SocketError.HostNotFound))
             {
-                (bool shouldRetry, int nextRequestRetryCount) = await TryHandleHttpRequestExceptionAsync(
-                    hx,
+                (bool shouldRetry, int nextRequestRetryCount) = await TryHandleRequestExceptionAsync(
+                    ex,
                     requestRetryCount,
                     maxRetries,
                     delaySeconds,
@@ -262,6 +263,129 @@ internal static class IpHelpers
         _log.Error($"Max retry count ({maxRetries}) reached.");
         MessageHelpers.ShowErrorMessage(string.Format(CultureInfo.InvariantCulture, MsgTextMaxRetriesReached, maxRetries), MessageHelpers.ErrorSource.externalIP, false);
         return string.Empty;
+    }
+
+    private sealed class ConnectionResetRetryState
+    {
+        public bool Used { get; set; }
+    }
+
+    /// <summary>
+    /// Sends an HTTP request, quietly retrying connection resets for up to ten seconds before returning control to the normal retry process.
+    /// </summary>
+    /// <param name="client">The HTTP client used to send the request.</param>
+    /// <param name="uri">The URI to request.</param>
+    /// <param name="retryState">Tracks whether the quiet retry window has already been used for this operation.</param>
+    /// <param name="cancellationToken">A token that cancels the request or retry delay.</param>
+    /// <returns>The HTTP response, which the caller must dispose.</returns>
+    /// <exception cref="HttpRequestException">A connection reset persists or the HTTP request fails.</exception>
+    /// <exception cref="OperationCanceledException">The operation is canceled.</exception>
+    private static async Task<HttpResponseMessage> GetWithConnectionResetRetryAsync(
+        HttpClient client,
+        Uri uri,
+        ConnectionResetRetryState retryState,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await client.GetAsync(uri, cancellationToken);
+        }
+        catch (Exception ex) when (IsConnectionReset(ex))
+        {
+            if (retryState.Used)
+            {
+                ThrowConnectionReset(ex);
+            }
+
+            retryState.Used = true;
+            Exception lastReset = ex;
+            Stopwatch elapsed = Stopwatch.StartNew();
+            // Retry is fixed for up to 10 seconds with 1-second intervals. This is a quiet retry and does not count against the normal retry process.
+            // The duration may be adjusted in the future depending on real-world behavior and user feedback.
+            TimeSpan retryWindow = TimeSpan.FromSeconds(10);
+            TimeSpan retryInterval = TimeSpan.FromSeconds(1);
+
+            _log.Warn($"Connection reset detected. Retrying quietly for up to {retryWindow.TotalSeconds} seconds.");
+            while (elapsed.Elapsed < retryWindow)
+            {
+                TimeSpan remaining = retryWindow - elapsed.Elapsed;
+                if (remaining <= TimeSpan.Zero)
+                {
+                    break;
+                }
+
+                await Task.Delay(remaining < retryInterval ? remaining : retryInterval, cancellationToken);
+                remaining = retryWindow - elapsed.Elapsed;
+                if (remaining <= TimeSpan.Zero)
+                {
+                    break;
+                }
+
+                using CancellationTokenSource attemptCts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                attemptCts.CancelAfter(remaining);
+                try
+                {
+                    return await client.GetAsync(uri, attemptCts.Token);
+                }
+                catch (OperationCanceledException) when (attemptCts.IsCancellationRequested && !cancellationToken.IsCancellationRequested)
+                {
+                    break;
+                }
+                catch (Exception retryException) when (IsConnectionReset(retryException))
+                {
+                    lastReset = retryException;
+                }
+            }
+
+            cancellationToken.ThrowIfCancellationRequested();
+            ThrowConnectionReset(lastReset);
+            throw new InvalidOperationException("Connection reset handling unexpectedly returned.");
+        }
+    }
+
+    /// <summary>
+    /// Checks an exception and its inner exceptions for a connection-reset socket error.
+    /// </summary>
+    /// <param name="exception">The exception to inspect.</param>
+    /// <returns><see langword="true"/> if a connection reset was found; otherwise, <see langword="false"/>.</returns>
+    private static bool IsConnectionReset(Exception exception)
+    {
+        return IsSocketError(exception, SocketError.ConnectionReset);
+    }
+
+    /// <summary>
+    /// Checks an exception and its inner exceptions for the specified socket error.
+    /// </summary>
+    /// <param name="exception">The exception to inspect.</param>
+    /// <param name="socketError">The socket error to find.</param>
+    /// <returns><see langword="true"/> if the socket error was found; otherwise, <see langword="false"/>.</returns>
+    private static bool IsSocketError(Exception exception, SocketError socketError)
+    {
+        for (Exception? current = exception; current is not null; current = current.InnerException)
+        {
+            if (current is SocketException socketException && socketException.SocketErrorCode == socketError)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /// <summary>
+    /// Propagates a connection reset as an HTTP request exception for the normal retry process.
+    /// </summary>
+    /// <param name="exception">The connection-reset exception to propagate.</param>
+    /// <exception cref="HttpRequestException">Always thrown; existing HTTP request exceptions retain their original stack trace.</exception>
+    [DoesNotReturn]
+    private static void ThrowConnectionReset(Exception exception)
+    {
+        if (exception is HttpRequestException)
+        {
+            System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(exception).Throw();
+        }
+
+        throw new HttpRequestException(exception.Message, exception);
     }
 
     /// <summary>
@@ -411,9 +535,9 @@ internal static class IpHelpers
     }
 
     /// <summary>
-    /// Handles <see cref="HttpRequestException"/> errors, including optional retry delay and terminal failure messaging.
+    /// Handles HTTP request and host-not-found errors, including retry delay and terminal failure messaging.
     /// </summary>
-    /// <param name="hx">The exception raised by the HTTP request.</param>
+    /// <param name="exception">The exception raised by the request.</param>
     /// <param name="requestRetryCount">Current request retry count.</param>
     /// <param name="maxRetries">Maximum allowed request retries.</param>
     /// <param name="delaySeconds">Retry delay in seconds.</param>
@@ -426,39 +550,55 @@ internal static class IpHelpers
     /// <item><description>Updated request retry count.</description></item>
     /// </list>
     /// </returns>
-    private static async Task<(bool ShouldRetry, int NextRetryCount)> TryHandleHttpRequestExceptionAsync(
-        HttpRequestException hx,
+    private static async Task<(bool ShouldRetry, int NextRetryCount)> TryHandleRequestExceptionAsync(
+        Exception exception,
         int requestRetryCount,
         int maxRetries,
         int delaySeconds,
         string url,
         CancellationToken cancellationToken)
     {
-        _log.Error(hx, hx.Message);
+        cancellationToken.ThrowIfCancellationRequested();
+        _log.Error(exception, exception.Message);
         TrayIconHelpers.ShowProblemIcon = true;
         TrayIconHelpers.SetTrayIcon();
 
         if (requestRetryCount < maxRetries)
         {
             int nextRetryCount = requestRetryCount + 1;
-            string msg = string.Format(CultureInfo.InvariantCulture, MsgTextErrorConnecting, hx.Message);
+            string msg = string.Format(CultureInfo.InvariantCulture, MsgTextErrorConnecting, exception.Message);
             MessageHelpers.ShowErrorMessage(msg, MessageHelpers.ErrorSource.externalIP, false);
 
-            if (hx.StatusCode is not null)
+            if (exception is HttpRequestException { StatusCode: not null } httpException)
             {
-                _log.Warn($"Received status code {hx.StatusCode} from {url}");
+                _log.Warn($"Received status code {httpException.StatusCode} from {url}");
             }
 
             await DelayAndNotifyRetryAsync(delaySeconds, nextRetryCount, maxRetries, url, cancellationToken);
             return (true, nextRetryCount);
         }
 
-        string finalMsg = string.Format(CultureInfo.InvariantCulture, MsgTextErrorConnecting, hx.Message);
+        string finalMsg = string.Format(CultureInfo.InvariantCulture, MsgTextErrorConnecting, exception.Message);
         _log.Error(finalMsg);
         _log.Error($"Max retry count ({maxRetries}) reached.");
         MessageHelpers.ShowErrorMessage(finalMsg, MessageHelpers.ErrorSource.externalIP, false);
         MessageHelpers.ShowErrorMessage(GetStringResource("MsgText_Error_SeeLog"), MessageHelpers.ErrorSource.externalIP, false);
         MessageHelpers.ShowErrorMessage(string.Format(CultureInfo.InvariantCulture, MsgTextMaxRetriesReached, maxRetries), MessageHelpers.ErrorSource.externalIP, false);
+
+        if (IsSocketError(exception, SocketError.HostNotFound))
+        {
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                bool wasAutoRefreshEnabled = UserSettings.Setting.AutoRefresh;
+                RefreshHelpers.StopTimer();
+                UserSettings.Setting.AutoRefresh = false;
+                if (wasAutoRefreshEnabled)
+                {
+                    MessageHelpers.ShowErrorMessage(GetStringResource("MsgText_PeriodicRefreshStopped"), MessageHelpers.ErrorSource.externalIP, false);
+                }
+            });
+        }
 
         return (false, requestRetryCount);
     }
@@ -570,9 +710,7 @@ internal static class IpHelpers
     /// <returns><see langword="true"/> if the status code is transient; otherwise, <see langword="false"/>.</returns>
     private static bool IsTransientStatusCode(HttpStatusCode statusCode)
     {
-        return statusCode == HttpStatusCode.RequestTimeout
-            || statusCode == HttpStatusCode.TooManyRequests
-            || (int)statusCode >= 500;
+        return statusCode == HttpStatusCode.RequestTimeout || (int)statusCode >= 500;
     }
     #endregion Transient Status Code
 
@@ -678,9 +816,17 @@ internal static class IpHelpers
                 AddGeoInfo(info);
                 IPInfo.GeoInfoList.Add(new IPInfo(GetStringResource("SettingsItem_PublicInfoProvider"), GetStringResource(providerResourceKey)));
 
-                if (RefreshInfo.Instance.LastIPAddress.Length == 0)
+                if (string.IsNullOrEmpty(RefreshInfo.Instance.LastIPAddress))
                 {
-                    RefreshInfo.Instance.LastIPAddress = GetIpAddress(info);
+                    string? currentIP = GetIpAddress(info);
+                    if (string.IsNullOrWhiteSpace(currentIP))
+                    {
+                        _log.Warn("Cannot save external IP address because the provider returned no address.");
+                    }
+                    else
+                    {
+                        RefreshInfo.Instance.LastIPAddress = currentIP;
+                    }
                 }
 
                 if (!quiet)

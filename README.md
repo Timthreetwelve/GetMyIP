@@ -47,8 +47,10 @@ Self-contained versions are available if .NET 10 isn't installed. See the [relea
 * Minimize to tray. 
 * Customize the details shown in the tray icon [tooltip](https://github.com/Timthreetwelve/GetMyIP?tab=readme-ov-file#tray-icon).
 * Optional automatic refresh and notification when _external_ IP address changes. Be aware of _unexpected_ IP address changes.
+* Automatic refresh stops if a provider's host cannot be found after the configured retries; re-enable it in settings when the connection is restored.
 * You can choose to have the [tray icon be a flag](https://github.com/Timthreetwelve/GetMyIP/?tab=readme-ov-file#flag-as-tray-icon) that corresponds to the country of the IP address.
 * Use the flag tray icon to quickly check VPN. If you use a VPN to hide your location (e.g., to view content from a specific country), it’s important to know whether your IP has actually changed to the desired server location.
+* Quietly retry connection resets for up to 10 seconds before using the configured retry settings, which can help when switching VPNs.
 * View/Save raw JSON returned from geolocation data providers.
 * Delay initial request for IP/Geolocation data.
 * Add the date and time of the last update/refresh to the tray icon tooltip.
