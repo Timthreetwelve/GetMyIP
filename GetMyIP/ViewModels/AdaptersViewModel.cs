@@ -25,7 +25,6 @@ internal sealed partial class AdaptersViewModel : ObservableObject
     #region Constructor
     public AdaptersViewModel()
     {
-        _log.Debug("...AdaptersViewModel constructor called.");
         Instance = this;
         if (AdaptersList.Count == 0)
         {
