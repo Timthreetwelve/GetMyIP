@@ -468,18 +468,21 @@ internal static class MainWindowHelpers
                 theme.Background = (Color)ColorConverter.ConvertFromString("#FFD3D3D3");
                 theme.Foreground = (Color)ColorConverter.ConvertFromString("#EE111111");
                 theme.Cards.Background = (Color)ColorConverter.ConvertFromString("#FFE0E0E0");
+                theme.ComboBoxes.DropDowns.Background = (Color)ColorConverter.ConvertFromString("#FFE0E0E0");
                 theme.DataGrids.Selected = (Color)ColorConverter.ConvertFromString("#FFC0C0C0");
                 theme.Separators.Background = (Color)ColorConverter.ConvertFromString("#FFA9A9A9");
                 theme.SetSecondaryColor(SwatchHelper.Lookup[MaterialDesignColor.RedSecondary]);
                 break;
             case ThemeType.Dark: // Material Design Dark
                 theme.SetBaseTheme(BaseTheme.Dark);
+                theme.ComboBoxes.DropDowns.Background = (Color)ColorConverter.ConvertFromString("#FF242424");
                 theme.DataGrids.RowHoverBackground = (Color)ColorConverter.ConvertFromString("#FF303030");
                 theme.SetSecondaryColor(SwatchHelper.Lookup[MaterialDesignColor.DeepOrange500]);
                 break;
             case ThemeType.Darker: // Darker
                 theme.SetBaseTheme(BaseTheme.Dark);
                 theme.Cards.Background = (Color)ColorConverter.ConvertFromString("#FF141414");
+                theme.ComboBoxes.DropDowns.Background = (Color)ColorConverter.ConvertFromString("#FF141414");
                 theme.Background = (Color)ColorConverter.ConvertFromString("#FF202020");
                 theme.Foreground = (Color)ColorConverter.ConvertFromString("#E5F0F0F0");
                 theme.DataGrids.Selected = (Color)ColorConverter.ConvertFromString("#FF303030");
@@ -490,6 +493,7 @@ internal static class MainWindowHelpers
                 theme.Background = (Color)ColorConverter.ConvertFromString("#FF000F25");
                 theme.Cards.Background = (Color)ColorConverter.ConvertFromString("#FF011636");
                 theme.DataGrids.Selected = (Color)ColorConverter.ConvertFromString("#FF274470");
+                theme.ComboBoxes.DropDowns.Background = (Color)ColorConverter.ConvertFromString("#FF011636");
                 theme.Foreground = (Color)ColorConverter.ConvertFromString("#FFD3D3E3");
                 theme.GridSplitters.Background = (Color)ColorConverter.ConvertFromString("#46516A");
                 theme.Separators.Background = (Color)ColorConverter.ConvertFromString("#FF003C85");
@@ -714,10 +718,12 @@ internal static class MainWindowHelpers
     }
     #endregion Get MainWindow instance
 
+    #region Get window bounds
     private static Rect GetWindowBounds(MainWindow mainWindow)
     {
         return mainWindow.WindowState == WindowState.Normal
             ? new Rect(mainWindow.Left, mainWindow.Top, mainWindow.Width, mainWindow.Height)
             : mainWindow.RestoreBounds;
     }
+    #endregion Get window bounds
 }
