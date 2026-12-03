@@ -432,6 +432,8 @@
     <sys:String x:Key="Shortcut_CycleRowHeight_Gesture">Ctrl+Shift+R</sys:String>
     <sys:String x:Key="Shortcut_CycleTheme_Description">Cycle through the application themes</sys:String>
     <sys:String x:Key="Shortcut_CycleTheme_Gesture">Ctrl+Shift+T</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseFontSize_Description">Decrease font size</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseFontSize_Gesture">Ctrl+Shift+Minus / Ctrl+Shift+Numpad Minus</sys:String>
     <sys:String x:Key="Shortcut_DecreaseUISize_Description">Decrease UI size</sys:String>
     <sys:String x:Key="Shortcut_DecreaseUISize_Gesture">Ctrl+Minus / Ctrl+Numpad Minus</sys:String>
     <sys:String x:Key="Shortcut_DumpSettings_Description">Write current settings to application log</sys:String>
@@ -442,6 +444,8 @@
     <sys:String x:Key="Shortcut_GoToAbout_Gesture">F1</sys:String>
     <sys:String x:Key="Shortcut_GoToSettings_Description">Open the Settings page</sys:String>
     <sys:String x:Key="Shortcut_GoToSettings_Gesture">Ctrl+Comma</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseFontSize_Description">Increase font size</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseFontSize_Gesture">Ctrl+Shift+Plus / Ctrl+Shift+Numpad Plus</sys:String>
     <sys:String x:Key="Shortcut_IncreaseUISize_Description">Increase UI size</sys:String>
     <sys:String x:Key="Shortcut_IncreaseUISize_Gesture">Ctrl+Plus / Ctrl+Numpad Plus</sys:String>
     <sys:String x:Key="Shortcut_OpenAppFolder_Description">Open the application folder</sys:String>
@@ -850,6 +854,8 @@
     <!-- A | Shortcut_CycleRowHeight_Gesture -->
     <!-- A | Shortcut_CycleTheme_Description -->
     <!-- A | Shortcut_CycleTheme_Gesture -->
+    <!-- A | Shortcut_DecreaseFontSize_Description -->
+    <!-- A | Shortcut_DecreaseFontSize_Gesture -->
     <!-- A | Shortcut_DecreaseUISize_Description -->
     <!-- A | Shortcut_DecreaseUISize_Gesture -->
     <!-- A | Shortcut_DumpSettings_Description -->
@@ -860,6 +866,8 @@
     <!-- A | Shortcut_GoToAbout_Gesture -->
     <!-- A | Shortcut_GoToSettings_Description -->
     <!-- A | Shortcut_GoToSettings_Gesture -->
+    <!-- A | Shortcut_IncreaseFontSize_Description -->
+    <!-- A | Shortcut_IncreaseFontSize_Gesture -->
     <!-- A | Shortcut_IncreaseUISize_Description -->
     <!-- A | Shortcut_IncreaseUISize_Gesture -->
     <!-- A | Shortcut_OpenAppFolder_Description -->
