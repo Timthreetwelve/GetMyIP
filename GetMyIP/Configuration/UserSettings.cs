@@ -191,6 +191,12 @@ public partial class UserSettings : ConfigManager<UserSettings>
     private double _selectedFontSize = 14;
 
     /// <summary>
+    /// Whether the shortcut expander is open.
+    /// </summary>
+    [ObservableProperty]
+    private bool _shortcutExpanderOpen = true;
+
+    /// <summary>
     /// Show adapter description column.
     /// </summary>
     [ObservableProperty]

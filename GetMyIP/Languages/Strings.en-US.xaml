@@ -49,6 +49,7 @@
     <sys:String x:Key="About_LimitsToolTipLine7">seeip.org does not limit usage.</sys:String>
     <sys:String x:Key="About_LimitsUsage">Usage limits apply.</sys:String>
     <sys:String x:Key="About_ProvidersLine1">IP Information Providers and their Limitations</sys:String>
+    <sys:String x:Key="About_Shortcuts">Keyboard Shortcuts</sys:String>
     <sys:String x:Key="About_Translations">Translations</sys:String>
     <sys:String x:Key="About_Update">Update Get My IP</sys:String>
     <sys:String x:Key="About_UpdateFound">A newer release is available</sys:String>
@@ -418,6 +419,41 @@
     <sys:String x:Key="SettingsEnum_Theme_Light">Light</sys:String>
     <sys:String x:Key="SettingsEnum_Theme_LightGray">Pale Graphite</sys:String>
     <sys:String x:Key="SettingsEnum_Theme_System">System</sys:String>
+    <!--Keyboard Shortcuts-->
+    <sys:String x:Key="Shortcut_CompareLanguage_Description">Compare current language to en-US</sys:String>
+    <sys:String x:Key="Shortcut_CompareLanguage_Gesture">Ctrl+Shift+K</sys:String>
+    <sys:String x:Key="Shortcut_CopyToClipboard_Description">Copy IP information to clipboard</sys:String>
+    <sys:String x:Key="Shortcut_CopyToClipboard_Gesture">Ctrl+C</sys:String>
+    <sys:String x:Key="Shortcut_CycleAccentColor_Description">Cycle through the accent colors</sys:String>
+    <sys:String x:Key="Shortcut_CycleAccentColor_Gesture">Ctrl+Shift+C</sys:String>
+    <sys:String x:Key="Shortcut_CycleProvider_Description">Cycle through IP information providers</sys:String>
+    <sys:String x:Key="Shortcut_CycleProvider_Gesture">Ctrl+Shift+P</sys:String>
+    <sys:String x:Key="Shortcut_CycleRowHeight_Description">Cycle through row height spacing</sys:String>
+    <sys:String x:Key="Shortcut_CycleRowHeight_Gesture">Ctrl+Shift+R</sys:String>
+    <sys:String x:Key="Shortcut_CycleTheme_Description">Cycle through the application themes</sys:String>
+    <sys:String x:Key="Shortcut_CycleTheme_Gesture">Ctrl+Shift+T</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseUISize_Description">Decrease UI size</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseUISize_Gesture">Ctrl+Minus / Ctrl+Numpad Minus</sys:String>
+    <sys:String x:Key="Shortcut_DumpSettings_Description">Write current settings to application log</sys:String>
+    <sys:String x:Key="Shortcut_DumpSettings_Gesture">Ctrl+Shift+D</sys:String>
+    <sys:String x:Key="Shortcut_ExitApp_Description">Exit the application</sys:String>
+    <sys:String x:Key="Shortcut_ExitApp_Gesture">Alt+F4</sys:String>
+    <sys:String x:Key="Shortcut_GoToAbout_Description">Open the About page (this page)</sys:String>
+    <sys:String x:Key="Shortcut_GoToAbout_Gesture">F1</sys:String>
+    <sys:String x:Key="Shortcut_GoToSettings_Description">Open the Settings page</sys:String>
+    <sys:String x:Key="Shortcut_GoToSettings_Gesture">Ctrl+Comma</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseUISize_Description">Increase UI size</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseUISize_Gesture">Ctrl+Plus / Ctrl+Numpad Plus</sys:String>
+    <sys:String x:Key="Shortcut_OpenAppFolder_Description">Open the application folder</sys:String>
+    <sys:String x:Key="Shortcut_OpenAppFolder_Gesture">Ctrl+Shift+F</sys:String>
+    <sys:String x:Key="Shortcut_OpenSettingsFile_Description">Open the settings file</sys:String>
+    <sys:String x:Key="Shortcut_OpenSettingsFile_Gesture">Ctrl+Shift+S</sys:String>
+    <sys:String x:Key="Shortcut_RefreshIpInfo_Description">Refresh IP Information</sys:String>
+    <sys:String x:Key="Shortcut_RefreshIpInfo_Gesture">F5</sys:String>
+    <sys:String x:Key="Shortcut_SaveJSON_Description">Save latest provider JSON to a file</sys:String>
+    <sys:String x:Key="Shortcut_SaveJSON_Gesture">Ctrl+J</sys:String>
+    <sys:String x:Key="Shortcut_TestToast_Description">Test toast notification</sys:String>
+    <sys:String x:Key="Shortcut_TestToast_Gesture">Alt+F11</sys:String>
 
     <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     LANGUAGE FILE UPDATES
@@ -799,4 +835,42 @@
     <!-- Begin changes on 2026/12/01 @ 00:00 UTC -->
     <!-- A | SettingsItem_HideEmptyEntries -->
     <!-- End of changes on 2026/12/01 @ 00:00 UTC -->
+    
+    <!-- Begin changes on 2026/12/03 @ 00:00 UTC -->
+    <!-- A | About_Shortcuts -->
+    <!-- A | Shortcut_CompareLanguage_Description -->
+    <!-- A | Shortcut_CompareLanguage_Gesture -->
+    <!-- A | Shortcut_CopyToClipboard_Description -->
+    <!-- A | Shortcut_CopyToClipboard_Gesture -->
+    <!-- A | Shortcut_CycleAccentColor_Description -->
+    <!-- A | Shortcut_CycleAccentColor_Gesture -->
+    <!-- A | Shortcut_CycleProvider_Description -->
+    <!-- A | Shortcut_CycleProvider_Gesture -->
+    <!-- A | Shortcut_CycleRowHeight_Description -->
+    <!-- A | Shortcut_CycleRowHeight_Gesture -->
+    <!-- A | Shortcut_CycleTheme_Description -->
+    <!-- A | Shortcut_CycleTheme_Gesture -->
+    <!-- A | Shortcut_DecreaseUISize_Description -->
+    <!-- A | Shortcut_DecreaseUISize_Gesture -->
+    <!-- A | Shortcut_DumpSettings_Description -->
+    <!-- A | Shortcut_DumpSettings_Gesture -->
+    <!-- A | Shortcut_ExitApp_Description -->
+    <!-- A | Shortcut_ExitApp_Gesture -->
+    <!-- A | Shortcut_GoToAbout_Description -->
+    <!-- A | Shortcut_GoToAbout_Gesture -->
+    <!-- A | Shortcut_GoToSettings_Description -->
+    <!-- A | Shortcut_GoToSettings_Gesture -->
+    <!-- A | Shortcut_IncreaseUISize_Description -->
+    <!-- A | Shortcut_IncreaseUISize_Gesture -->
+    <!-- A | Shortcut_OpenAppFolder_Description -->
+    <!-- A | Shortcut_OpenAppFolder_Gesture -->
+    <!-- A | Shortcut_OpenSettingsFile_Description -->
+    <!-- A | Shortcut_OpenSettingsFile_Gesture -->
+    <!-- A | Shortcut_RefreshIpInfo_Description -->
+    <!-- A | Shortcut_RefreshIpInfo_Gesture -->
+    <!-- A | Shortcut_SaveJSON_Description -->
+    <!-- A | Shortcut_SaveJSON_Gesture -->
+    <!-- A | Shortcut_TestToast_Description -->
+    <!-- A | Shortcut_TestToast_Gesture -->
+    <!-- End of changes on 2026/12/03 @ 00:00 UTC -->
 </ResourceDictionary>
