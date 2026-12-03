@@ -52,6 +52,7 @@
                     <RowDefinition Height="auto" />
                     <RowDefinition Height="auto" />
                     <RowDefinition Height="auto" />
+                    <RowDefinition Height="auto" />
                 </Grid.RowDefinitions>
                 <!--#endregion-->
 
@@ -373,6 +374,59 @@
                                     <TextBlock Text="{DynamicResource About_Contribute}" />
                                 </InlineUIContainer>
                             </Hyperlink></TextBlock>
+                    </Grid>
+                </Expander>
+                <!--#endregion-->
+
+                <!--#region Shortcuts-->
+                <Expander Grid.Row="13" Grid.Column="0"
+                          Grid.ColumnSpan="3"
+                          Margin="0,10,0,10"
+                          materialDesign:ExpanderAssist.ExpanderButtonPosition="Start"
+                          materialDesign:ExpanderAssist.HorizontalHeaderPadding="5,10"
+                          IsExpanded="{Binding ShortcutExpanderOpen,
+                                               Source={x:Static config:UserSettings.Setting}}">
+                    <Expander.Header>
+                        <Grid>
+                            <TextBlock Margin="10,0"
+                                       FontWeight="SemiBold"
+                                       Text="{DynamicResource About_Shortcuts}"
+                                       TextWrapping="Wrap" />
+                        </Grid>
+                    </Expander.Header>
+                    <Grid Margin="40,0,20,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto" />
+                            <RowDefinition Height="20" />
+                        </Grid.RowDefinitions>
+                        <DataGrid Grid.Row="0"
+                                  HorizontalAlignment="Left"
+                                  d:ItemsSource="{d:SampleData ItemCount=4}"
+                                  materialDesign:DataGridAssist.CellPadding="15,5,15,5"
+                                  materialDesign:DataGridAssist.SelectedCellBorderBrush="Transparent"
+                                  AutoGenerateColumns="False"
+                                  Background="{DynamicResource MaterialDesign.Brush.Card.Background}"
+                                  BorderThickness="2"
+                                  FontSize="{Binding SelectedFontSize,
+                                                     Source={x:Static config:UserSettings.Setting}}"
+                                  HeadersVisibility="None"
+                                  HorizontalScrollBarVisibility="Disabled"
+                                  IsReadOnly="True"
+                                  ItemsSource="{Binding AnnotatedShortcutList,
+                                                        Mode=OneWay}">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Binding="{Binding Shortcut}"
+                                                    Width="Auto" MinWidth="130" />
+                                <DataGridTextColumn Binding="{Binding Description}"
+                                                    Width="*" MinWidth="200">
+                                    <DataGridTextColumn.ElementStyle>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="TextWrapping" Value="Wrap" />
+                                        </Style>
+                                    </DataGridTextColumn.ElementStyle>
+                                </DataGridTextColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
                     </Grid>
                 </Expander>
                 <!--#endregion-->
