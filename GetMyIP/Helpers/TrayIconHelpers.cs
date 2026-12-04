@@ -21,36 +21,46 @@ internal static class TrayIconHelpers
     /// </summary>
     internal static void SetTrayIcon()
     {
-        if (ShowProblemIcon)
+        Application.Current.Dispatcher.Invoke(() =>
         {
-            _ = Application.Current.Dispatcher.Invoke(() => _mainWindow!.TbIcon.Icon = GetProblemIcon());
-            CurrentCountryCode = "problem";
-            return;
-        }
-
-        string? countryCode = GetCountryCode();
-        if (UserSettings.Setting.ShowFlagIcon)
-        {
-            if (countryCode == CurrentCountryCode)
+            bool wasProblemIcon = CurrentCountryCode == "problem";
+            if (ShowProblemIcon)
             {
+                _mainWindow!.TbIcon.Icon = GetProblemIcon();
+                CurrentCountryCode = "problem";
+                CustomToolTip.Instance.ToolTipText = ToolTipHelper.BuildToolTip(true);
                 return;
             }
-            if (countryCode != null)
+
+            string? countryCode = GetCountryCode();
+            if (UserSettings.Setting.ShowFlagIcon)
             {
-                _ = Application.Current.Dispatcher.Invoke(() => _mainWindow!.TbIcon.Icon = GetCountryFlag(countryCode));
-                CurrentCountryCode = countryCode;
+                if (countryCode == CurrentCountryCode)
+                {
+                    return;
+                }
+                if (countryCode != null)
+                {
+                    _mainWindow!.TbIcon.Icon = GetCountryFlag(countryCode);
+                    CurrentCountryCode = countryCode;
+                }
+                else
+                {
+                    _mainWindow!.TbIcon.Icon = GetDefaultIcon();
+                    CurrentCountryCode = "default";
+                }
             }
             else
             {
-                _ = Application.Current.Dispatcher.Invoke(() => _mainWindow!.TbIcon.Icon = GetDefaultIcon());
+                _mainWindow!.TbIcon.Icon = GetDefaultIcon();
                 CurrentCountryCode = "default";
             }
-        }
-        else
-        {
-            _ = Application.Current.Dispatcher.Invoke(() => _mainWindow!.TbIcon.Icon = GetDefaultIcon());
-            CurrentCountryCode = "default";
-        }
+
+            if (wasProblemIcon)
+            {
+                CustomToolTip.Instance.ToolTipText = ToolTipHelper.BuildToolTip(true);
+            }
+        });
     }
     #endregion Set the tray icon
 

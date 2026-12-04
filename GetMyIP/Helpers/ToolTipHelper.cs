@@ -10,6 +10,19 @@ internal static class ToolTipHelper
     /// </summary>
     public static string BuildToolTip(bool isQuiet)
     {
+        if (TrayIconHelpers.ShowProblemIcon)
+        {
+            string problemTooltip = GetStringResource("MsgText_Error");
+            problemTooltip += Environment.NewLine + GetStringResource("MsgText_Error_SeeLog");
+            if (IpHelpers.LastUpdated != DateTime.MinValue)
+            {
+                problemTooltip += $"{Environment.NewLine}{GetStringResource("MsgText_TooltipLastUpdate")} {IpHelpers.LastUpdated.ToLocalTime():g}";
+            }
+
+            CustomToolTip.Instance.ToolTipSize = problemTooltip.Length;
+            return problemTooltip;
+        }
+
         StringBuilder sb = new();
         bool isValid = true;
 

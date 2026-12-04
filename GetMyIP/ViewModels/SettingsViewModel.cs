@@ -147,6 +147,20 @@ public partial class SettingsViewModel : ObservableObject
     }
     #endregion Convert TimeSpan to HH:mm:ss string
 
+    #region Update periodic refresh icon tooltip
+    /// <summary>
+    /// Updates the tooltip of the periodic refresh icon based on the current auto-refresh setting.
+    /// </summary>
+    internal static void UpdatePeriodicRefreshIconTooltip()
+    {
+        _mainWindow?.PeriodicRefreshIcon.ToolTip = UserSettings.Setting.AutoRefresh
+                ? $"{GetStringResource("MsgText_PeriodicRefreshEnabled")}\n" +
+                $"{GetStringResource("SettingsItem_RefreshInterval")}: {FormatRefreshIntervalDisplay()}"
+                : GetStringResource("MsgText_PeriodicRefreshDisabled");
+    }
+    #endregion Update periodic refresh icon tooltip
+
+
     #region Show custom message box
     /// <summary>
     /// Shows the custom message box with the specified message, caption, and error status.

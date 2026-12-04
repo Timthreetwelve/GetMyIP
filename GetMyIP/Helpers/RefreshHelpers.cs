@@ -40,6 +40,7 @@ internal static class RefreshHelpers
             string refreshInterval = SettingsViewModel.ToHourString(interval);
             _log.Info($"Periodic refresh timer started. Refresh interval is {refreshInterval}");
             SnackBarMsg.QueueMessageNoClear(GetStringResource("MsgText_PeriodicRefreshStarted"), SnackBarDuration1500);
+            SettingsViewModel.UpdatePeriodicRefreshIconTooltip();
         }
     }
     #endregion Start the refresh timer
