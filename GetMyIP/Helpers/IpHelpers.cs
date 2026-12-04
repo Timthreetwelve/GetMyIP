@@ -452,9 +452,9 @@ internal static class IpHelpers
             ipv6RetryCount = 0;
         }
 
+        LastUpdated = DateTime.UtcNow;
         TrayIconHelpers.ShowProblemIcon = false;
         TrayIconHelpers.SetTrayIcon();
-        LastUpdated = DateTime.UtcNow;
         return (false, ipv6RetryCount, LatestRawExternalJson);
     }
 

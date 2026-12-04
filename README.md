@@ -46,6 +46,7 @@ Self-contained versions are available if .NET 10 isn't installed. See the [relea
 * Export and import application settings.
 * Minimize to tray. 
 * Customize the details shown in the tray icon [tooltip](https://github.com/Timthreetwelve/GetMyIP?tab=readme-ov-file#tray-icon).
+* When the tray icon indicates a problem, its tooltip shows an error and the last successful update time, if available. The selected details return when the problem icon clears.
 * Optional automatic refresh and notification when _external_ IP address changes. Be aware of _unexpected_ IP address changes.
 * Automatic refresh stops if a provider's host cannot be found after the configured retries; re-enable it in settings when the connection is restored.
 * You can choose to have the [tray icon be a flag](https://github.com/Timthreetwelve/GetMyIP/?tab=readme-ov-file#flag-as-tray-icon) that corresponds to the country of the IP address.
