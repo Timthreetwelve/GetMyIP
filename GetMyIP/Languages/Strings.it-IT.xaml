@@ -14,7 +14,7 @@
 
         Translation contributed by:  RB
 
-        Date last updated:           02.10.2026
+        Date last updated:           04.12.2026
 
         =======================================================================
 
@@ -49,6 +49,7 @@
     <sys:String x:Key="About_LimitsToolTipLine7">seeip.org non limita l'uso.</sys:String>
     <sys:String x:Key="About_LimitsUsage">Si applicano limiti di utilizzo.</sys:String>
     <sys:String x:Key="About_ProvidersLine1">Fornitori informazioni IP</sys:String>
+    <sys:String x:Key="About_Shortcuts">Tasti rapidi</sys:String>
     <sys:String x:Key="About_Translations">Traduzioni</sys:String>
     <sys:String x:Key="About_Update">Aggiornamenti</sys:String>
     <sys:String x:Key="About_UpdateFound">È disponibile una nuova versione</sys:String>
@@ -291,6 +292,7 @@
     <sys:String x:Key="SettingsItem_EnableRefreshTooltipLine1">L'abilitazione dell'aggiornamento periodico causerà l'aggiornamento</sys:String>
     <sys:String x:Key="SettingsItem_EnableRefreshTooltipLine2">dell'indirizzo esterno Get My IP con l'intervallo specificato di seguito.</sys:String>
     <sys:String x:Key="SettingsItem_EnableTrayIcon">Riduci ad icona nella barra applicazioni e abilita icona barra applicazioni</sys:String>
+    <sys:String x:Key="SettingsItem_HideEmptyEntries">Rimuovi voci IP esterne con valori vuoti</sys:String>
     <sys:String x:Key="SettingsItem_HttpWarning">Questo provider usa HTTP anziché HTTPS, i dati trasmessi non sono crittografati.</sys:String>
     <sys:String x:Key="SettingsItem_IncludeDebug">Nel file registro eventi includi messaggi livello debug</sys:String>
     <sys:String x:Key="SettingsItem_IncludeIPV6">Includi indirizzi iPv6 interni</sys:String>
@@ -417,6 +419,45 @@
     <sys:String x:Key="SettingsEnum_Theme_Light">Chiaro</sys:String>
     <sys:String x:Key="SettingsEnum_Theme_LightGray">Grafite tenue</sys:String>
     <sys:String x:Key="SettingsEnum_Theme_System">Sistema</sys:String>
+    <!--Keyboard Shortcuts-->
+    <sys:String x:Key="Shortcut_CompareLanguage_Description">Confronta lingua attuale con en-US</sys:String>
+    <sys:String x:Key="Shortcut_CompareLanguage_Gesture">Ctrl+Maiusc+K</sys:String>
+    <sys:String x:Key="Shortcut_CopyToClipboard_Description">Copia informazioni IP negli appunti</sys:String>
+    <sys:String x:Key="Shortcut_CopyToClipboard_Gesture">Ctrl+C</sys:String>
+    <sys:String x:Key="Shortcut_CycleAccentColor_Description">Scorri colori accentati</sys:String>
+    <sys:String x:Key="Shortcut_CycleAccentColor_Gesture">Ctrl+Maiusc+C</sys:String>
+    <sys:String x:Key="Shortcut_CycleProvider_Description">Scorri fornitori informazioni IP</sys:String>
+    <sys:String x:Key="Shortcut_CycleProvider_Gesture">Ctrl+Maiusc+P</sys:String>
+    <sys:String x:Key="Shortcut_CycleRowHeight_Description">Scorri spaziatura altezza righe</sys:String>
+    <sys:String x:Key="Shortcut_CycleRowHeight_Gesture">Ctrl+Maiusc+R</sys:String>
+    <sys:String x:Key="Shortcut_CycleTheme_Description">Scorri temi applicazione</sys:String>
+    <sys:String x:Key="Shortcut_CycleTheme_Gesture">Ctrl+Maiusc+T</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseFontSize_Description">Diminuisci dimensione font visualizzazione</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseFontSize_Gesture">Ctrl+Maiusc+Meno/Ctrl+Maiusc+TastNum Meno</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseUISize_Description">Riduci dimensioni interfaccia utente</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseUISize_Gesture">Ctrl+Meno/Ctrl+TastNum Meno</sys:String>
+    <sys:String x:Key="Shortcut_DumpSettings_Description">Salva impostazioni attuali nel registro applicazione</sys:String>
+    <sys:String x:Key="Shortcut_DumpSettings_Gesture">Ctrl+Maiusc+D</sys:String>
+    <sys:String x:Key="Shortcut_ExitApp_Description">Esci dall'applicazione</sys:String>
+    <sys:String x:Key="Shortcut_ExitApp_Gesture">Alt+F4</sys:String>
+    <sys:String x:Key="Shortcut_GoToAbout_Description">Apri pagina Informazioni (questa pagina)</sys:String>
+    <sys:String x:Key="Shortcut_GoToAbout_Gesture">F1</sys:String>
+    <sys:String x:Key="Shortcut_GoToSettings_Description">Apri pagina Impostazioni</sys:String>
+    <sys:String x:Key="Shortcut_GoToSettings_Gesture">Ctrl+Virgola</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseFontSize_Description">Aumenta dimensione font visualizzazione</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseFontSize_Gesture">Ctrl+Maiusc+Più/Ctrl+Maiusc+TastNum Più</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseUISize_Description">Aumenta dimensioni interfaccia utente</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseUISize_Gesture">Ctrl+Più/Ctrl+tastNum Più</sys:String>
+    <sys:String x:Key="Shortcut_OpenAppFolder_Description">Apri cartella applicazione</sys:String>
+    <sys:String x:Key="Shortcut_OpenAppFolder_Gesture">Ctrl+Maiusc+F</sys:String>
+    <sys:String x:Key="Shortcut_OpenSettingsFile_Description">Apri file impostazioni</sys:String>
+    <sys:String x:Key="Shortcut_OpenSettingsFile_Gesture">Ctrl+Maiusc+S</sys:String>
+    <sys:String x:Key="Shortcut_RefreshIpInfo_Description">Aggiorna informazioni IP</sys:String>
+    <sys:String x:Key="Shortcut_RefreshIpInfo_Gesture">F5</sys:String>
+    <sys:String x:Key="Shortcut_SaveJSON_Description">Salva JSON provider più recente in un file</sys:String>
+    <sys:String x:Key="Shortcut_SaveJSON_Gesture">Ctrl+J</sys:String>
+    <sys:String x:Key="Shortcut_TestToast_Description">Prova notifica messaggio popup</sys:String>
+    <sys:String x:Key="Shortcut_TestToast_Gesture">Alt+F11</sys:String>
 
     <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
     LANGUAGE FILE UPDATES
@@ -794,4 +835,50 @@
     <!-- Begin changes on 2026/10/01 @ 00:00 UTC -->
     <!-- U | Sorted the Adapters sections - Translators, there's no need to do the same until the next update -->
     <!-- End of changes on 2026/10/01 @ 00:00 UTC -->
+    
+    <!-- Begin changes on 2026/12/01 @ 00:00 UTC -->
+    <!-- A | SettingsItem_HideEmptyEntries -->
+    <!-- End of changes on 2026/12/01 @ 00:00 UTC -->
+    
+    <!-- Begin changes on 2026/12/03 @ 00:00 UTC -->
+    <!-- A | About_Shortcuts -->
+    <!-- A | Shortcut_CompareLanguage_Description -->
+    <!-- A | Shortcut_CompareLanguage_Gesture -->
+    <!-- A | Shortcut_CopyToClipboard_Description -->
+    <!-- A | Shortcut_CopyToClipboard_Gesture -->
+    <!-- A | Shortcut_CycleAccentColor_Description -->
+    <!-- A | Shortcut_CycleAccentColor_Gesture -->
+    <!-- A | Shortcut_CycleProvider_Description -->
+    <!-- A | Shortcut_CycleProvider_Gesture -->
+    <!-- A | Shortcut_CycleRowHeight_Description -->
+    <!-- A | Shortcut_CycleRowHeight_Gesture -->
+    <!-- A | Shortcut_CycleTheme_Description -->
+    <!-- A | Shortcut_CycleTheme_Gesture -->
+    <!-- A | Shortcut_DecreaseFontSize_Description -->
+    <!-- A | Shortcut_DecreaseFontSize_Gesture -->
+    <!-- A | Shortcut_DecreaseUISize_Description -->
+    <!-- A | Shortcut_DecreaseUISize_Gesture -->
+    <!-- A | Shortcut_DumpSettings_Description -->
+    <!-- A | Shortcut_DumpSettings_Gesture -->
+    <!-- A | Shortcut_ExitApp_Description -->
+    <!-- A | Shortcut_ExitApp_Gesture -->
+    <!-- A | Shortcut_GoToAbout_Description -->
+    <!-- A | Shortcut_GoToAbout_Gesture -->
+    <!-- A | Shortcut_GoToSettings_Description -->
+    <!-- A | Shortcut_GoToSettings_Gesture -->
+    <!-- A | Shortcut_IncreaseFontSize_Description -->
+    <!-- A | Shortcut_IncreaseFontSize_Gesture -->
+    <!-- A | Shortcut_IncreaseUISize_Description -->
+    <!-- A | Shortcut_IncreaseUISize_Gesture -->
+    <!-- A | Shortcut_OpenAppFolder_Description -->
+    <!-- A | Shortcut_OpenAppFolder_Gesture -->
+    <!-- A | Shortcut_OpenSettingsFile_Description -->
+    <!-- A | Shortcut_OpenSettingsFile_Gesture -->
+    <!-- A | Shortcut_RefreshIpInfo_Description -->
+    <!-- A | Shortcut_RefreshIpInfo_Gesture -->
+    <!-- A | Shortcut_SaveJSON_Description -->
+    <!-- A | Shortcut_SaveJSON_Gesture -->
+    <!-- A | Shortcut_TestToast_Description -->
+    <!-- A | Shortcut_TestToast_Gesture -->
+    <!-- End of changes on 2026/12/03 @ 00:00 UTC -->
 </ResourceDictionary>
