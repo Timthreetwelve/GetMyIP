@@ -15,7 +15,7 @@
 
         Translation contributed by:  Timthreetwelve, Google Translate & Copilot
 
-        Date last updated:           2026-09-09
+        Date last updated:           2026-12-06
 
         =======================================================================
 
@@ -50,6 +50,7 @@
     <sys:String x:Key="About_LimitsToolTipLine7">seeip.org no limita el uso.</sys:String>
     <sys:String x:Key="About_LimitsUsage">Se aplican límites de uso.</sys:String>
     <sys:String x:Key="About_ProvidersLine1">Proveedores de Información de IP y sus Limitaciones</sys:String>
+    <sys:String x:Key="About_Shortcuts">Atajos de teclado</sys:String>
     <sys:String x:Key="About_Translations">Traducciones</sys:String>
     <sys:String x:Key="About_Update">Actualizar Get My IP</sys:String>
     <sys:String x:Key="About_UpdateFound">Una versión más reciente está disponiblee</sys:String>
@@ -292,6 +293,7 @@
     <sys:String x:Key="SettingsItem_EnableRefreshTooltipLine1">Habilitar la actualización periódica hará que Get My IP se actualice</sys:String>
     <sys:String x:Key="SettingsItem_EnableRefreshTooltipLine2">la información de IP externa en el intervalo especificado abajo.</sys:String>
     <sys:String x:Key="SettingsItem_EnableTrayIcon">Minimizar a bandeja y habilitar icono de bandeja</sys:String>
+    <sys:String x:Key="SettingsItem_HideEmptyEntries">Eliminar las entradas de IP externas con valores vacíos</sys:String>
     <sys:String x:Key="SettingsItem_HttpWarning">Este proveedor utiliza HTTP en lugar de HTTPS, los datos transmitidos no están encriptados.</sys:String>
     <sys:String x:Key="SettingsItem_IncludeDebug">Incluir mensajes de nivel de depuración en el archivo de registro</sys:String>
     <sys:String x:Key="SettingsItem_IncludeIPV6">Incluir direcciones IPV6 internas</sys:String>
@@ -418,6 +420,45 @@
     <sys:String x:Key="SettingsEnum_Theme_Light">Claro</sys:String>
     <sys:String x:Key="SettingsEnum_Theme_LightGray">Grafito Pálido</sys:String>
     <sys:String x:Key="SettingsEnum_Theme_System">Sistema</sys:String>
+    <!--Keyboard Shortcuts-->
+    <sys:String x:Key="Shortcut_CompareLanguage_Description">Comparar el idioma actual con en-US</sys:String>
+    <sys:String x:Key="Shortcut_CompareLanguage_Gesture">Ctrl+Mayús+K</sys:String>
+    <sys:String x:Key="Shortcut_CopyToClipboard_Description">Copiar la información de IP al portapapeles</sys:String>
+    <sys:String x:Key="Shortcut_CopyToClipboard_Gesture">Ctrl+C</sys:String>
+    <sys:String x:Key="Shortcut_CycleAccentColor_Description">Cambiar entre los colores de acento</sys:String>
+    <sys:String x:Key="Shortcut_CycleAccentColor_Gesture">Ctrl+Mayús+C</sys:String>
+    <sys:String x:Key="Shortcut_CycleProvider_Description">Cambiar entre los proveedores de información de IP</sys:String>
+    <sys:String x:Key="Shortcut_CycleProvider_Gesture">Ctrl+Mayús+P</sys:String>
+    <sys:String x:Key="Shortcut_CycleRowHeight_Description">Cambiar entre los tamaños de fila</sys:String>
+    <sys:String x:Key="Shortcut_CycleRowHeight_Gesture">Ctrl+Mayús+R</sys:String>
+    <sys:String x:Key="Shortcut_CycleTheme_Description">Cambiar entre los temas de la aplicación</sys:String>
+    <sys:String x:Key="Shortcut_CycleTheme_Gesture">Ctrl+Mayús+T</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseFontSize_Description">Disminuir el tamaño de la fuente</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseFontSize_Gesture">Ctrl+Mayús+Menos / Ctrl+Mayús+Tecla menos del teclado numérico</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseUISize_Description">Disminuir el tamaño de la interfaz</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseUISize_Gesture">Ctrl+Menos / Ctrl+Tecla menos del teclado numérico</sys:String>
+    <sys:String x:Key="Shortcut_DumpSettings_Description">Escribir la configuración actual en el registro de la aplicación</sys:String>
+    <sys:String x:Key="Shortcut_DumpSettings_Gesture">Ctrl+Mayús+D</sys:String>
+    <sys:String x:Key="Shortcut_ExitApp_Description">Salir de la aplicación</sys:String>
+    <sys:String x:Key="Shortcut_ExitApp_Gesture">Alt+F4</sys:String>
+    <sys:String x:Key="Shortcut_GoToAbout_Description">Abrir la página Acerca de (esta página)</sys:String>
+    <sys:String x:Key="Shortcut_GoToAbout_Gesture">F1</sys:String>
+    <sys:String x:Key="Shortcut_GoToSettings_Description">Abrir la página de Configuración</sys:String>
+    <sys:String x:Key="Shortcut_GoToSettings_Gesture">Ctrl+Coma</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseFontSize_Description">Aumentar el tamaño de la fuente</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseFontSize_Gesture">Ctrl+Mayús+Más / Ctrl+Mayús+Tecla más del teclado numérico</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseUISize_Description">Aumentar el tamaño de la interfaz</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseUISize_Gesture">Ctrl+Más / Ctrl+Tecla más del teclado numérico</sys:String>
+    <sys:String x:Key="Shortcut_OpenAppFolder_Description">Abrir la carpeta de la aplicación</sys:String>
+    <sys:String x:Key="Shortcut_OpenAppFolder_Gesture">Ctrl+Mayús+F</sys:String>
+    <sys:String x:Key="Shortcut_OpenSettingsFile_Description">Abrir el archivo de configuración</sys:String>
+    <sys:String x:Key="Shortcut_OpenSettingsFile_Gesture">Ctrl+Mayús+S</sys:String>
+    <sys:String x:Key="Shortcut_RefreshIpInfo_Description">Actualizar la información de IP</sys:String>
+    <sys:String x:Key="Shortcut_RefreshIpInfo_Gesture">F5</sys:String>
+    <sys:String x:Key="Shortcut_SaveJSON_Description">Guardar el JSON del proveedor más reciente en un archivo</sys:String>
+    <sys:String x:Key="Shortcut_SaveJSON_Gesture">Ctrl+J</sys:String>
+    <sys:String x:Key="Shortcut_TestToast_Description">Probar la notificación emergente</sys:String>
+    <sys:String x:Key="Shortcut_TestToast_Gesture">Alt+F11</sys:String>
 
     <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         See Strings.en-US.xaml for change log. 

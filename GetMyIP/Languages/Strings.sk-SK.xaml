@@ -14,7 +14,7 @@
 
         Translation contributed by:  VAIO, Copilot App
 
-        Date last updated:           09.09.2026
+        Date last updated:           2026-12-06
 
         =======================================================================
 
@@ -35,6 +35,7 @@
     <sys:String x:Key="About_DocumentationText">Otvorte súbor ReadMe</sys:String>
     <sys:String x:Key="About_DocumentationToolTip">Zobraziť súbor ReadMe</sys:String>
     <sys:String x:Key="About_GitHubToolTip">Navštívte stránku Get My IP na GitHub</sys:String>
+    <sys:String x:Key="About_Shortcuts">Klávesové skratky</sys:String>
     <sys:String x:Key="About_HttpWarning">Používa protokol HTTP.</sys:String>
     <sys:String x:Key="About_License">Licencia</sys:String>
     <sys:String x:Key="About_LicenseText">Tento projekt je licencovaný podľa podmienok licencie MIT.</sys:String>
@@ -291,6 +292,7 @@
     <sys:String x:Key="SettingsItem_EnableRefreshTooltipLine1">Povolenie periodického obnovenia spôsobí, že Get My IP obnoví</sys:String>
     <sys:String x:Key="SettingsItem_EnableRefreshTooltipLine2">informácie o externej IP v nižšie uvedenom intervale.</sys:String>
     <sys:String x:Key="SettingsItem_EnableTrayIcon">Minimalizovať na panel a povoliť ikonu na paneli</sys:String>
+    <sys:String x:Key="SettingsItem_HideEmptyEntries">Odstrániť záznamy o externej IP s prázdnymi hodnotami</sys:String>
     <sys:String x:Key="SettingsItem_HttpWarning">Tento poskytovateľ používa HTTP namiesto HTTPS, prenášané údaje nie sú šifrované.</sys:String>
     <sys:String x:Key="SettingsItem_IncludeDebug">Zahrnúť správy na úrovni ladenia do súboru denníka</sys:String>
     <sys:String x:Key="SettingsItem_IncludeIPV6">Zahrnúť interné adresy IPV6</sys:String>
@@ -417,6 +419,45 @@
     <sys:String x:Key="SettingsEnum_Theme_Light">Svetlo</sys:String>
     <sys:String x:Key="SettingsEnum_Theme_LightGray">Svetlá sivá</sys:String>
     <sys:String x:Key="SettingsEnum_Theme_System">Systém</sys:String>
+    <!--Keyboard Shortcuts-->
+    <sys:String x:Key="Shortcut_CompareLanguage_Description">Porovnať aktuálny jazyk s en-US</sys:String>
+    <sys:String x:Key="Shortcut_CompareLanguage_Gesture">Ctrl+Shift+K</sys:String>
+    <sys:String x:Key="Shortcut_CopyToClipboard_Description">Kopírovať informácie o IP do schránky</sys:String>
+    <sys:String x:Key="Shortcut_CopyToClipboard_Gesture">Ctrl+C</sys:String>
+    <sys:String x:Key="Shortcut_CycleAccentColor_Description">Prechádzať akcentové farby</sys:String>
+    <sys:String x:Key="Shortcut_CycleAccentColor_Gesture">Ctrl+Shift+C</sys:String>
+    <sys:String x:Key="Shortcut_CycleProvider_Description">Prechádzať poskytovateľov informácií o IP</sys:String>
+    <sys:String x:Key="Shortcut_CycleProvider_Gesture">Ctrl+Shift+P</sys:String>
+    <sys:String x:Key="Shortcut_CycleRowHeight_Description">Prechádzať výšku riadkov</sys:String>
+    <sys:String x:Key="Shortcut_CycleRowHeight_Gesture">Ctrl+Shift+R</sys:String>
+    <sys:String x:Key="Shortcut_CycleTheme_Description">Prechádzať motívy aplikácie</sys:String>
+    <sys:String x:Key="Shortcut_CycleTheme_Gesture">Ctrl+Shift+T</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseFontSize_Description">Zmenšiť veľkosť písma</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseFontSize_Gesture">Ctrl+Shift+Minus / Ctrl+Shift+Mínus na numerickej klávesnici</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseUISize_Description">Zmenšiť veľkosť používateľského rozhrania</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseUISize_Gesture">Ctrl+Minus / Ctrl+Mínus na numerickej klávesnici</sys:String>
+    <sys:String x:Key="Shortcut_DumpSettings_Description">Zapísať aktuálne nastavenia do denníka aplikácie</sys:String>
+    <sys:String x:Key="Shortcut_DumpSettings_Gesture">Ctrl+Shift+D</sys:String>
+    <sys:String x:Key="Shortcut_ExitApp_Description">Ukončiť aplikáciu</sys:String>
+    <sys:String x:Key="Shortcut_ExitApp_Gesture">Alt+F4</sys:String>
+    <sys:String x:Key="Shortcut_GoToAbout_Description">Otvoriť stránku O aplikácii (túto stránku)</sys:String>
+    <sys:String x:Key="Shortcut_GoToAbout_Gesture">F1</sys:String>
+    <sys:String x:Key="Shortcut_GoToSettings_Description">Otvoriť stránku Nastavenia</sys:String>
+    <sys:String x:Key="Shortcut_GoToSettings_Gesture">Ctrl+čiarka</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseFontSize_Description">Zväčšiť veľkosť písma</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseFontSize_Gesture">Ctrl+Shift+Plus / Ctrl+Shift+numerickej klávesnica Plus</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseUISize_Description">Zväčšiť veľkosť používateľského rozhrania</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseUISize_Gesture">Ctrl+Plus / Ctrl+numerickej klávesnica Plus</sys:String>
+    <sys:String x:Key="Shortcut_OpenAppFolder_Description">Otvoriť priečinok aplikácie</sys:String>
+    <sys:String x:Key="Shortcut_OpenAppFolder_Gesture">Ctrl+Shift+F</sys:String>
+    <sys:String x:Key="Shortcut_OpenSettingsFile_Description">Otvoriť súbor nastavení</sys:String>
+    <sys:String x:Key="Shortcut_OpenSettingsFile_Gesture">Ctrl+Shift+S</sys:String>
+    <sys:String x:Key="Shortcut_RefreshIpInfo_Description">Obnoviť informácie o IP</sys:String>
+    <sys:String x:Key="Shortcut_RefreshIpInfo_Gesture">F5</sys:String>
+    <sys:String x:Key="Shortcut_SaveJSON_Description">Uložiť najnovší JSON poskytovateľa do súboru</sys:String>
+    <sys:String x:Key="Shortcut_SaveJSON_Gesture">Ctrl+J</sys:String>
+    <sys:String x:Key="Shortcut_TestToast_Description">Otestovať toast notifikáciu</sys:String>
+    <sys:String x:Key="Shortcut_TestToast_Gesture">Alt+F11</sys:String>
 
     <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         See Strings.en-US.xaml for change log. 
