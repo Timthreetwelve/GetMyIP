@@ -14,7 +14,7 @@
 
         Translation contributed by:  uDEV2019, Copilot App
 
-        Date last updated:           2026-09-09
+        Date last updated:           2026-12-06
 
         =======================================================================
 
@@ -49,6 +49,7 @@
     <sys:String x:Key="About_LimitsToolTipLine7">seeip.org hat keine Beschränkungen.</sys:String>
     <sys:String x:Key="About_LimitsUsage">Es gelten Nutzungsbeschränkungen.</sys:String>
     <sys:String x:Key="About_ProvidersLine1">IP-Informationsanbieter</sys:String>
+    <sys:String x:Key="About_Shortcuts">Tastenkombinationen</sys:String>
     <sys:String x:Key="About_Translations">Übersetzungen</sys:String>
     <sys:String x:Key="About_Update">Get My IP aktualisieren</sys:String>
     <sys:String x:Key="About_UpdateFound">Eine neuere Version ist verfügbar</sys:String>
@@ -291,6 +292,7 @@
     <sys:String x:Key="SettingsItem_EnableRefreshTooltipLine1">Wenn Sie die automatische Aktualisierung aktivieren, wird Get My IP</sys:String>
     <sys:String x:Key="SettingsItem_EnableRefreshTooltipLine2">externe IP-Informationen in dem unten angegebenen Intervall aktualisieren.</sys:String>
     <sys:String x:Key="SettingsItem_EnableTrayIcon">In Infobereich minimieren</sys:String>
+    <sys:String x:Key="SettingsItem_HideEmptyEntries">Externe IP-Einträge mit leeren Werten entfernen</sys:String>
     <sys:String x:Key="SettingsItem_HttpWarning">Dieser Anbieter verwendet HTTP anstelle von HTTPS, übertragene Daten werden nicht verschlüsselt.</sys:String>
     <sys:String x:Key="SettingsItem_IncludeDebug">Fehlermeldungen in die Protokolldatei einbeziehen</sys:String>
     <sys:String x:Key="SettingsItem_IncludeIPV6">Interne IPv6-Adressen einbeziehen</sys:String>
@@ -417,6 +419,45 @@
     <sys:String x:Key="SettingsEnum_Theme_Light">Hell</sys:String>
     <sys:String x:Key="SettingsEnum_Theme_LightGray">Blasses Graphit</sys:String>
     <sys:String x:Key="SettingsEnum_Theme_System">System</sys:String>
+    <!--Keyboard Shortcuts-->
+    <sys:String x:Key="Shortcut_CompareLanguage_Description">Vergleichen Sie die aktuelle Sprache mit en-US.</sys:String>
+    <sys:String x:Key="Shortcut_CompareLanguage_Gesture">Strg+Umschalt+K</sys:String>
+    <sys:String x:Key="Shortcut_CopyToClipboard_Description">Kopieren Sie die IP-Informationen in die Zwischenablage.</sys:String>
+    <sys:String x:Key="Shortcut_CopyToClipboard_Gesture">Strg+C</sys:String>
+    <sys:String x:Key="Shortcut_CycleAccentColor_Description">Durchlaufen Sie die Akzentfarben.</sys:String>
+    <sys:String x:Key="Shortcut_CycleAccentColor_Gesture">Strg+Umschalt+C</sys:String>
+    <sys:String x:Key="Shortcut_CycleProvider_Description">Durchlaufen Sie die IP-Informationsanbieter.</sys:String>
+    <sys:String x:Key="Shortcut_CycleProvider_Gesture">Strg+Umschalt+P</sys:String>
+    <sys:String x:Key="Shortcut_CycleRowHeight_Description">Durchlaufen Sie die Zeilenhöhenabstände.</sys:String>
+    <sys:String x:Key="Shortcut_CycleRowHeight_Gesture">Strg+Umschalt+R</sys:String>
+    <sys:String x:Key="Shortcut_CycleTheme_Description">Durchlaufen Sie die Anwendungsthemen.</sys:String>
+    <sys:String x:Key="Shortcut_CycleTheme_Gesture">Strg+Umschalt+T</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseFontSize_Description">Schriftgröße verringern</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseFontSize_Gesture">Strg+Umschalt+Minus / Strg+Umschalt+Ziffernblock Minus</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseUISize_Description">UI-Größe verringern</sys:String>
+    <sys:String x:Key="Shortcut_DecreaseUISize_Gesture">Strg+Minus / Strg+Ziffernblock Minus</sys:String>
+    <sys:String x:Key="Shortcut_DumpSettings_Description">Schreiben Sie die aktuellen Einstellungen in das Anwendungsprotokoll</sys:String>
+    <sys:String x:Key="Shortcut_DumpSettings_Gesture">Strg+Umschalt+D</sys:String>
+    <sys:String x:Key="Shortcut_ExitApp_Description">Beenden Sie die Anwendung</sys:String>
+    <sys:String x:Key="Shortcut_ExitApp_Gesture">Alt+F4</sys:String>
+    <sys:String x:Key="Shortcut_GoToAbout_Description">Öffnen Sie die Seite "Über" (diese Seite)</sys:String>
+    <sys:String x:Key="Shortcut_GoToAbout_Gesture">F1</sys:String>
+    <sys:String x:Key="Shortcut_GoToSettings_Description">Öffnen Sie die Seite "Einstellungen"</sys:String>
+    <sys:String x:Key="Shortcut_GoToSettings_Gesture">Strg+Komma</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseFontSize_Description">Schriftgröße erhöhen</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseFontSize_Gesture">Strg+Umschalt+Plus / Strg+Umschalt+Ziffernblock Plus</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseUISize_Description">UI-Größe erhöhen</sys:String>
+    <sys:String x:Key="Shortcut_IncreaseUISize_Gesture">Strg+Plus / Strg+Ziffernblock Plus</sys:String>
+    <sys:String x:Key="Shortcut_OpenAppFolder_Description">Öffnen Sie den Anwendungsordner</sys:String>
+    <sys:String x:Key="Shortcut_OpenAppFolder_Gesture">Strg+Umschalt+F</sys:String>
+    <sys:String x:Key="Shortcut_OpenSettingsFile_Description">Öffnen Sie die Einstellungsdatei</sys:String>
+    <sys:String x:Key="Shortcut_OpenSettingsFile_Gesture">Strg+Umschalt+S</sys:String>
+    <sys:String x:Key="Shortcut_RefreshIpInfo_Description">IP-Informationen aktualisieren</sys:String>
+    <sys:String x:Key="Shortcut_RefreshIpInfo_Gesture">F5</sys:String>
+    <sys:String x:Key="Shortcut_SaveJSON_Description">Speichern Sie das neueste Anbieter-JSON in einer Datei</sys:String>
+    <sys:String x:Key="Shortcut_SaveJSON_Gesture">Strg+J</sys:String>
+    <sys:String x:Key="Shortcut_TestToast_Description">Testen Sie die Toast-Benachrichtigung</sys:String>
+    <sys:String x:Key="Shortcut_TestToast_Gesture">Alt+F11</sys:String>
 
     <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         See Strings.en-US.xaml for change log. 
