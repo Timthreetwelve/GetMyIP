@@ -89,4 +89,4 @@ You can download the latest release from the [releases page](https://github.com/
 Made with [contrib.rocks](https://contrib.rocks).
 
 ### License
-[MIT License](https://github.com/Timthreetwelve/WUView/blob/main/LICENSE)
+[MIT License](https://github.com/Timthreetwelve/GetMyIP/blob/main/LICENSE.txt)
